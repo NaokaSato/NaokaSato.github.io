@@ -40,7 +40,7 @@
     color-scheme: dark;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Meiryo","メイリオ","Meiryo UI","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","ヒラギノ角ゴ ProN W3","ヒラギノ角ゴ ProN","Hiragino Kaku Gothic Pro","ヒラギノ角ゴ Pro W3","Meiryo","メイリオ","Meiryo UI","Yu Gothic UI","Yu Gothic",sans-serif;-webkit-font-smoothing:antialiased}
   body{padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
   button{min-height:44px}
   :focus{outline:none}
@@ -53,8 +53,8 @@
   .wrap.dimmed{filter:brightness(.48) saturate(.85)}
 
   .head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-  .date-line{font-family:"Meiryo","メイリオ","Meiryo UI","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",sans-serif;font-weight:900;font-size:clamp(26px,3.6vw,40px);line-height:1.15;margin:0;letter-spacing:.02em}
-  .place{font-family:"Meiryo","メイリオ","Meiryo UI","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",sans-serif;font-size:clamp(16px,2vw,22px);font-weight:700;color:var(--muted);white-space:nowrap}
+  .date-line{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","ヒラギノ角ゴ ProN W3","ヒラギノ角ゴ ProN","Hiragino Kaku Gothic Pro","ヒラギノ角ゴ Pro W3","Meiryo","メイリオ","Meiryo UI","Yu Gothic UI","Yu Gothic",sans-serif;font-weight:900;font-size:clamp(26px,3.6vw,40px);line-height:1.15;margin:0;letter-spacing:.02em}
+  .place{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","ヒラギノ角ゴ ProN W3","ヒラギノ角ゴ ProN","Hiragino Kaku Gothic Pro","ヒラギノ角ゴ Pro W3","Meiryo","メイリオ","Meiryo UI","Yu Gothic UI","Yu Gothic",sans-serif;font-size:clamp(16px,2vw,22px);font-weight:700;color:var(--muted);white-space:nowrap}
   .head-actions{display:flex;gap:10px;flex-wrap:wrap}
   .btn{appearance:none;border:1.5px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:10px 20px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit}
   .btn-primary{background:var(--text);color:var(--bg);border-color:var(--text)}
@@ -71,13 +71,13 @@
   .panel-title .title-arrow{margin-left:auto;font-size:1.3em;line-height:1;font-weight:900}
 
   .head-left{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-  .head-clock{font-family:"Meiryo","メイリオ","Meiryo UI","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",sans-serif;font-weight:900;font-size:clamp(30px,4.6vw,54px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .head-clock{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","ヒラギノ角ゴ ProN W3","ヒラギノ角ゴ ProN","Hiragino Kaku Gothic Pro","ヒラギノ角ゴ Pro W3","Meiryo","メイリオ","Meiryo UI","Yu Gothic UI","Yu Gothic",sans-serif;font-weight:900;font-size:clamp(30px,4.6vw,54px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 
   /* ===== Hero: milk (left) + weather (right) ===== */
   .hero-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:16px;margin-bottom:16px}
 
   .clock-row{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
-  .clock{font-family:"Meiryo","メイリオ","Meiryo UI","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",sans-serif;font-weight:900;font-size:clamp(52px,7vw,84px);line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .clock{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","ヒラギノ角ゴ ProN W3","ヒラギノ角ゴ ProN","Hiragino Kaku Gothic Pro","ヒラギノ角ゴ Pro W3","Meiryo","メイリオ","Meiryo UI","Yu Gothic UI","Yu Gothic",sans-serif;font-weight:900;font-size:clamp(52px,7vw,84px);line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
   .clock-sec{font-size:.42em;font-weight:700;color:var(--muted);margin-left:.06em}
   .pill{display:inline;font-size:17px;font-weight:700;line-height:1.3;color:var(--muted)}
   .pill b{color:var(--text);font-weight:700}
@@ -87,7 +87,7 @@
   .milk-label{font-size:19px;font-weight:900;letter-spacing:.03em}
   .milk-in{font-size:16px;font-weight:900;color:var(--accent-ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 14px;white-space:nowrap}
   .milk-in.overdue{color:var(--red)}
-  .milk-time{font-family:"Meiryo","メイリオ","Meiryo UI","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",sans-serif;font-weight:900;font-size:clamp(56px,8vw,96px);line-height:1.08;letter-spacing:.01em;font-variant-numeric:tabular-nums;margin-top:4px;white-space:nowrap}
+  .milk-time{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","ヒラギノ角ゴ ProN W3","ヒラギノ角ゴ ProN","Hiragino Kaku Gothic Pro","ヒラギノ角ゴ Pro W3","Meiryo","メイリオ","Meiryo UI","Yu Gothic UI","Yu Gothic",sans-serif;font-weight:900;font-size:clamp(56px,8vw,96px);line-height:1.08;letter-spacing:.01em;font-variant-numeric:tabular-nums;margin-top:4px;white-space:nowrap}
   .milk-time small{font-size:.3em;color:var(--muted);font-weight:700;margin-left:6px}
   .last-row{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
   .last-box{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
@@ -101,7 +101,7 @@
   /* Weather: icon-led, almost no words */
   .weather-main{display:flex;align-items:center;gap:20px}
   .weather-icon{font-size:clamp(64px,8vw,96px);line-height:1}
-  .weather-temp{font-family:"Meiryo","メイリオ","Meiryo UI","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",sans-serif;font-weight:900;font-size:clamp(64px,8vw,96px);line-height:1;font-variant-numeric:tabular-nums}
+  .weather-temp{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","ヒラギノ角ゴ ProN W3","ヒラギノ角ゴ ProN","Hiragino Kaku Gothic Pro","ヒラギノ角ゴ Pro W3","Meiryo","メイリオ","Meiryo UI","Yu Gothic UI","Yu Gothic",sans-serif;font-weight:900;font-size:clamp(64px,8vw,96px);line-height:1;font-variant-numeric:tabular-nums}
   .weather-temp small{font-size:.32em;color:var(--muted);font-weight:700}
   .weather-hilo{display:flex;flex-direction:column;gap:8px}
   .hilo{display:flex;align-items:baseline;gap:9px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:6px 16px;white-space:nowrap}
@@ -175,8 +175,8 @@
   .layer{position:fixed;inset:0;background:rgba(5,10,16,.8);display:none;place-items:center;padding:24px;z-index:20}
   .layer.open{display:grid}
   .layer-card{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:20px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:26px 30px}
-  .layer-card h2{margin:0 0 14px;font-size:26px;font-family:"Meiryo","メイリオ","Meiryo UI","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",sans-serif;font-weight:900}
-  .layer-sub{margin:22px 0 12px;font-size:20px;font-weight:900;font-family:"Meiryo","メイリオ","Meiryo UI","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",sans-serif}
+  .layer-card h2{margin:0 0 14px;font-size:26px;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","ヒラギノ角ゴ ProN W3","ヒラギノ角ゴ ProN","Hiragino Kaku Gothic Pro","ヒラギノ角ゴ Pro W3","Meiryo","メイリオ","Meiryo UI","Yu Gothic UI","Yu Gothic",sans-serif;font-weight:900}
+  .layer-sub{margin:22px 0 12px;font-size:20px;font-weight:900;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","ヒラギノ角ゴ ProN W3","ヒラギノ角ゴ ProN","Hiragino Kaku Gothic Pro","ヒラギノ角ゴ Pro W3","Meiryo","メイリオ","Meiryo UI","Yu Gothic UI","Yu Gothic",sans-serif}
   .layer-sub:first-of-type{margin-top:2px}
   .layer-card ol{line-height:1.8;font-size:16px;padding-left:1.3em}
   .layer-card p.note{color:var(--muted);line-height:1.7;font-size:15px}
