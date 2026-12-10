@@ -100,8 +100,10 @@
   .last-box .el{font-weight:900;font-size:28px;font-variant-numeric:tabular-nums;white-space:nowrap}
   .last-box .el small{font-size:15px;color:var(--muted);font-weight:700}
   .last-box .at{font-size:16px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .outing-link{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:900;font-size:17px;color:var(--accent-ink);text-decoration:none;border-radius:10px}
-  .outing-link .title-arrow{margin-left:auto;font-size:1.3em;line-height:1;font-weight:900}
+  .outing-link{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:14px;font-weight:900;font-size:17px;color:var(--text);text-decoration:none;border-radius:10px}
+  @media (prefers-color-scheme: dark){ .outing-link{color:#FFFFFF} }
+  html[data-hatch-target="tv"] .outing-link{color:#FFFFFF}
+  .outing-link .title-arrow{font-size:1.3em;line-height:1;font-weight:900}
 
   /* Weather: icon-led, almost no words */
   .weather-main{display:flex;align-items:center;gap:20px}
@@ -303,7 +305,7 @@
 
   <section class="hero-grid" aria-label="次回のミルクと今日の天気">
     <div class="panel">
-      <button class="panel-title tv-focusable" id="btnHealthTitle" data-focusable type="button" aria-label="岳ちゃんの体調管理（地域の子育てイベントを開く）">岳ちゃんの体調管理<span class="title-arrow" aria-hidden="true">›</span></button>
+      <div class="panel-title">岳ちゃんの体調管理</div>
       <div class="clock-row">
         <span class="pill"><b id="gakuAge">生後43日 ・ 1か月</b></span>
       </div>
@@ -690,7 +692,6 @@
     if(lastFocus) lastFocus.focus();
   }
   document.getElementById('btnWeatherTitle').addEventListener('click',function(){ openLayer('layerWeather'); });
-  document.getElementById('btnHealthTitle').addEventListener('click',function(){ openLayer('layerEvents'); });
   document.getElementById('btnGarbageTitle').addEventListener('click',function(){ openLayer('layerGarbage'); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-close]'),function(b){ b.addEventListener('click',closeLayer); });
   Array.prototype.forEach.call(document.querySelectorAll('.layer'),function(l){
@@ -730,7 +731,7 @@
     if(best) best.focus();
   });
 
-  if(isTV){ setTimeout(function(){ document.getElementById('btnHealthTitle').focus(); },150); }
+  if(isTV){ setTimeout(function(){ document.getElementById('btnWeatherTitle').focus(); },150); }
 })();
 </script>
 </body>
