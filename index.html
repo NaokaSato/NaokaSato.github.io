@@ -330,11 +330,11 @@
           <span class="milk-label">🍼 次回のミルク</span>
           <span class="milk-in" id="nextMilkIn">記録待ち</span>
         </div>
-        <div class="milk-time" id="nextMilkTime">20:09〜20:39<small>ごろ</small></div>
+        <div class="milk-time" id="nextMilkTime">22:18〜22:48<small>ごろ</small></div>
       </div>
       <div class="last-row">
-        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">🍼</span><span class="lb">最後のミルク</span><span class="at" id="lastMilkAt">17:55 ・ 100ml</span></div><span class="el" id="elapsedMilk">—</span></div>
-        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">💩</span><span class="lb">最後のうんち</span><span class="at" id="lastStoolAt">12/10 18:00</span></div><span class="el" id="elapsedStool">—</span></div>
+        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">🍼</span><span class="lb">最後のミルク</span><span class="at" id="lastMilkAt">20:05 ・ 50ml</span></div><span class="el" id="elapsedMilk">—</span></div>
+        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">💩</span><span class="lb">最後のうんち</span><span class="at" id="lastStoolAt">18:00</span></div><span class="el" id="elapsedStool">—</span></div>
       </div>
       <a class="outing-link tv-focusable" data-focusable href="https://muse.ai/s/yue-ling-bie-odekakehou-bu-sxc6xmxdnuxh2v4/Av3ZXoozmx5ncRgbGnwayFmecUr-ltGiygs5DlBVkMA" target="_blank" rel="noopener">🚶 お出かけ場所候補<span class="title-arrow" aria-hidden="true">›</span></a>
     </div>
@@ -572,7 +572,7 @@
     {title:'レアジョブ英会話', start:'2026-12-10T00:00:00+09:00', end:'2026-12-10T00:25:00+09:00'},
     {title:'カウンセリング(the past)', start:'2026-12-10T19:00:00+09:00', end:'2026-12-10T20:00:00+09:00'}
   ];
-  /* ぴよログの実記録（2026-12-01〜12-10）から推定・経過を計算する。最後のミルクは 2026-12-10 17:55（100ml） */
+  /* ぴよログの実記録（2026-12-01〜12-10）から推定・経過を計算する。最後のミルクは 2026-12-10 20:05（50ml） */
   var milkTimes=[
     '2026-12-01T02:30','2026-12-01T05:45','2026-12-01T10:30','2026-12-01T12:50','2026-12-01T16:40','2026-12-01T19:25','2026-12-01T21:35','2026-12-01T22:50',
     '2026-12-02T01:20','2026-12-02T04:45','2026-12-02T08:00','2026-12-02T12:10','2026-12-02T15:30','2026-12-02T18:05','2026-12-02T20:55','2026-12-02T23:30',
@@ -583,10 +583,10 @@
     '2026-12-07T05:05','2026-12-07T08:05','2026-12-07T11:30','2026-12-07T14:00','2026-12-07T16:00','2026-12-07T19:10','2026-12-07T22:00',
     '2026-12-08T01:45','2026-12-08T05:20','2026-12-08T06:30','2026-12-08T09:35','2026-12-08T13:30','2026-12-08T16:50','2026-12-08T22:00',
     '2026-12-09T00:30','2026-12-09T01:30','2026-12-09T05:25','2026-12-09T08:30','2026-12-09T10:40','2026-12-09T12:30','2026-12-09T15:20','2026-12-09T15:45',
-    '2026-12-10T01:10','2026-12-10T03:55','2026-12-10T09:00','2026-12-10T11:55','2026-12-10T14:30','2026-12-10T15:25','2026-12-10T17:55'
+    '2026-12-10T01:10','2026-12-10T03:55','2026-12-10T09:00','2026-12-10T11:55','2026-12-10T14:30','2026-12-10T15:25','2026-12-10T17:55','2026-12-10T20:05'
   ].map(function(s){ return new Date(s+':00+09:00').getTime(); });
   var lastStoolAt=new Date('2026-12-10T18:00:00+09:00').getTime();
-  var lastMilkMl=100;
+  var lastMilkMl=50;
   var DEFAULT_INTERVAL_MS=3*60*60*1000;
   function fmtClock(d){ var t=new Date(d.toLocaleString('en-US',{timeZone:TZ})); return pad(t.getHours())+':'+pad(t.getMinutes()); }
   /* 当日（JST）の記録でなければ「M/D HH:MM」、当日なら「HH:MM」だけを表示する */
