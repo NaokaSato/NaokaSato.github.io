@@ -98,12 +98,12 @@
   .milk-time small{font-size:.3em;color:var(--muted);font-weight:700;margin-left:6px}
   .last-row{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
   .last-box{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-  .lb-top{display:flex;align-items:center;gap:8px}
-  .last-box .ic{font-size:24px}
-  .last-box .lb{font-weight:900;font-size:19px;white-space:nowrap}
+  .lb-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+  .last-box .ic{font-size:20px}
+  .last-box .lb{font-weight:900;font-size:16.5px;white-space:nowrap}
   .last-box .el{font-weight:900;font-size:28px;font-variant-numeric:tabular-nums;white-space:nowrap}
   .last-box .el small{font-size:15px;color:var(--muted);font-weight:700}
-  .last-box .at{font-size:16px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .last-box .at{font-size:12.5px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
   .panel-health{display:flex;flex-direction:column}
   .outing-link{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:auto;padding-top:14px;margin-left:auto;width:fit-content;font-weight:900;font-size:17px;color:var(--text);text-decoration:none;border-radius:10px}
   @media (prefers-color-scheme: dark){ .outing-link{color:#FFFFFF} }
@@ -231,12 +231,12 @@
   html[data-hatch-target="tv"] .milk-time{font-size:7.407vmin;margin-top:0.37vmin}
   html[data-hatch-target="tv"] .last-row{margin-top:1.296vmin;gap:1.481vmin;flex-wrap:nowrap}
   html[data-hatch-target="tv"] .last-box{padding:0.926vmin 1.481vmin;border-radius:1.667vmin;gap:1.111vmin;min-width:0}
-  html[data-hatch-target="tv"] .last-box .ic{font-size:2.963vmin}
-  html[data-hatch-target="tv"] .last-box .lb{font-size:2.593vmin}
-  html[data-hatch-target="tv"] .lb-top{gap:0.8vmin;flex-wrap:nowrap}
+  html[data-hatch-target="tv"] .last-box .ic{font-size:2.5vmin}
+  html[data-hatch-target="tv"] .last-box .lb{font-size:2.3vmin}
+  html[data-hatch-target="tv"] .lb-top{gap:0.55vmin;flex-wrap:wrap}
   html[data-hatch-target="tv"] .last-box .el{font-size:3.148vmin}
   html[data-hatch-target="tv"] .last-box .el small{font-size:1.944vmin}
-  html[data-hatch-target="tv"] .last-box .at{font-size:1.8vmin}
+  html[data-hatch-target="tv"] .last-box .at{font-size:1.42vmin}
   html[data-hatch-target="tv"] .outing-link{font-size:2.593vmin;margin-top:auto;padding-top:1.296vmin;gap:1.111vmin}
   html[data-hatch-target="tv"] .bottom-link{font-size:2.593vmin;gap:1.111vmin;margin-top:1.296vmin;min-height:0}
   html[data-hatch-target="tv"] .bottom-link-push{margin-top:auto;padding-top:1.296vmin}
@@ -334,10 +334,10 @@
           <span class="milk-label">🍼 次回のミルク</span>
           <span class="milk-in" id="nextMilkIn">記録待ち</span>
         </div>
-        <div class="milk-time" id="nextMilkTime">18:06 〜 18:36<small>ごろ</small></div>
+        <div class="milk-time" id="nextMilkTime">19:08 〜 19:38<small>ごろ</small></div>
       </div>
       <div class="last-row">
-        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">🍼</span><span class="lb">最後のミルク</span><span class="at" id="lastMilkAt">16:15 ・ 50ml</span></div><span class="el" id="elapsedMilk">—</span></div>
+        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">🍼</span><span class="lb">最後のミルク</span><span class="at" id="lastMilkAt">12月11日 17:20 ・ 50ml</span></div><span class="el" id="elapsedMilk">—</span></div>
         <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">💩</span><span class="lb">最後のうんち</span><span class="at" id="lastStoolAt">12月10日 23:40</span></div><span class="el" id="elapsedStool">—</span></div>
       </div>
       <a class="outing-link tv-focusable" data-focusable href="https://muse.ai/s/yue-ling-bie-odekakehou-bu-sxc6xmxdnuxh2v4/Av3ZXoozmx5ncRgbGnwayFmecUr-ltGiygs5DlBVkMA" target="_blank" rel="noopener">🚶 お出かけ場所候補<span class="title-arrow" aria-hidden="true">›</span></a>
@@ -568,7 +568,7 @@
   function tokyoNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:TZ})); }
   function pad(n){ return (n<10?'0':'')+n; }
   var events=[]; /* 2026-12-11（金）は家族カレンダーの予定なし */
-  /* ぴよログの実記録（2026-12-01〜12-11）から推定・経過を計算する。最後のミルクは 2026-12-11 16:15（50ml）、最後のうんちは 2026-12-10 23:40 */
+  /* ぴよログの実記録（2026-12-01〜12-11）から推定・経過を計算する。最後のミルクは 2026-12-11 17:20（50ml）、最後のうんちは 2026-12-10 23:40 */
   var milkTimes=[
     '2026-12-01T02:30','2026-12-01T05:45','2026-12-01T10:30','2026-12-01T12:50','2026-12-01T16:40','2026-12-01T19:25','2026-12-01T21:35','2026-12-01T22:50',
     '2026-12-02T01:20','2026-12-02T04:45','2026-12-02T08:00','2026-12-02T12:10','2026-12-02T15:30','2026-12-02T18:05','2026-12-02T20:55','2026-12-02T23:30',
@@ -580,7 +580,7 @@
     '2026-12-08T01:45','2026-12-08T05:20','2026-12-08T06:30','2026-12-08T09:35','2026-12-08T13:30','2026-12-08T16:50','2026-12-08T22:00',
     '2026-12-09T00:30','2026-12-09T01:30','2026-12-09T05:25','2026-12-09T08:30','2026-12-09T10:40','2026-12-09T12:30','2026-12-09T15:20','2026-12-09T15:45',
     '2026-12-10T01:10','2026-12-10T03:55','2026-12-10T09:00','2026-12-10T11:55','2026-12-10T14:30','2026-12-10T15:25','2026-12-10T17:55','2026-12-10T20:05','2026-12-10T21:10','2026-12-10T23:30',
-    '2026-12-11T01:45','2026-12-11T09:05','2026-12-11T10:15','2026-12-11T14:00','2026-12-11T16:15'
+    '2026-12-11T01:45','2026-12-11T09:05','2026-12-11T10:15','2026-12-11T14:00','2026-12-11T16:15','2026-12-11T17:20'
   ].map(function(s){ return new Date(s+':00+09:00').getTime(); });
   var lastStoolAt=new Date('2026-12-10T23:40:00+09:00').getTime();
   var lastMilkMl=50;
@@ -609,8 +609,8 @@
     return m+'分';
   }
   function estimateIntervalMs(){
-    /* 直近3日のミルク間隔の平均は141分（2026-12-11 16:30時点のぴよログ集計、6時間超の間隔は除外）。次回目安は最後のミルク16:15＋141分＝18:36、その30分前〜18:36を表示する */
-    return 141*60000;
+    /* 直近3日のミルク間隔の平均は138分（2026-12-11 17:25時点のぴよログ集計、6時間超の間隔は除外）。次回目安は最後のミルク17:20＋138分＝19:38、その30分前〜19:38を表示する */
+    return 138*60000;
   }
   function updatePiyo(now){
     var eMilk=document.getElementById('elapsedMilk');
@@ -622,7 +622,7 @@
     var lastMilk=milkTimes.length?milkTimes[milkTimes.length-1]:null;
     if(lastMilk){
       eMilk.innerHTML=fmtElapsed(now-lastMilk);
-      lMilk.textContent=fmtClockDay(lastMilk,now)+(lastMilkMl?' ・ '+lastMilkMl+'ml':'');
+      lMilk.textContent=fmtMonthDayClock(lastMilk)+(lastMilkMl?' ・ '+lastMilkMl+'ml':'');
       var interval=estimateIntervalMs();
       /* 記録時刻は「飲み終わり」なので、次回は推定時刻の30分前〜推定時刻の幅で表示し、残り時間は幅の開始基準 */
       var nextEnd=new Date(lastMilk+interval);
