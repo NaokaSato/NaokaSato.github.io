@@ -337,7 +337,7 @@
         <div class="milk-time" id="nextMilkTime">2:27 〜 2:57<small>ごろ</small></div>
       </div>
       <div class="last-row">
-        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">🍼</span><span class="lb">最後のミルク</span><span class="at" id="lastMilkAt">12月13日 00:20 ・ 140ml</span></div><span class="el" id="elapsedMilk">—</span></div>
+        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">🍼</span><span class="lb">最後のミルク</span><span class="at" id="lastMilkAt">12月13日 00:20 ・ 180ml</span></div><span class="el" id="elapsedMilk">—</span></div>
         <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">💩</span><span class="lb">最後のうんち</span><span class="at" id="lastStoolAt">12月12日 01:25</span></div><span class="el" id="elapsedStool">—</span></div>
       </div>
       <a class="outing-link tv-focusable" data-focusable href="https://muse.ai/s/yue-ling-bie-odekakehou-bu-sxc6xmxdnuxh2v4/Av3ZXoozmx5ncRgbGnwayFmecUr-ltGiygs5DlBVkMA" target="_blank" rel="noopener">🚶 お出かけ場所候補<span class="title-arrow" aria-hidden="true">›</span></a>
@@ -570,7 +570,7 @@
   function tokyoNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:TZ})); }
   function pad(n){ return (n<10?'0':'')+n; }
   var events=[{start:'2026-12-13T00:00:00+09:00',end:'2026-12-14T00:00:00+09:00',title:'K2シロップ',allDay:true},{start:'2026-12-13T09:00:00+09:00',end:'2026-12-13T14:00:00+09:00',title:'バンド練@蒲田'},{start:'2026-12-13T15:30:00+09:00',end:'2026-12-13T21:30:00+09:00',title:'あーちゃんしょうこ@亀戸'}];
-  /* ぴよログの実記録（2026-12-01〜12-13）から推定・経過を計算する。最後のミルクは 2026-12-13 00:20（140ml）、最後のうんちは 2026-12-12 01:25 */
+  /* ぴよログの実記録（2026-12-01〜12-13）から推定・経過を計算する。最後のミルクは 2026-12-13 00:20（180ml）、最後のうんちは 2026-12-12 01:25 */
   var milkTimes=[
     '2026-12-01T02:30','2026-12-01T05:45','2026-12-01T10:30','2026-12-01T12:50','2026-12-01T16:40','2026-12-01T19:25','2026-12-01T21:35','2026-12-01T22:50',
     '2026-12-02T01:20','2026-12-02T04:45','2026-12-02T08:00','2026-12-02T12:10','2026-12-02T15:30','2026-12-02T18:05','2026-12-02T20:55','2026-12-02T23:30',
@@ -587,7 +587,7 @@
     '2026-12-13T00:20'
   ].map(function(s){ return new Date(s+':00+09:00').getTime(); });
   var lastStoolAt=new Date('2026-12-12T01:25:00+09:00').getTime();
-  var lastMilkMl=140;
+  var lastMilkMl=180;
   var DEFAULT_INTERVAL_MS=3*60*60*1000;
   function fmtClock(d){ var t=new Date(d.toLocaleString('en-US',{timeZone:TZ})); return t.getHours()+':'+pad(t.getMinutes()); }
   /* 時刻だけを表示する（日付を付けると量「100ml」まで1行に収まらないため。経過時間で新旧は分かる） */
