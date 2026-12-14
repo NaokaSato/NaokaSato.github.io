@@ -396,7 +396,7 @@
   <section class="tiles">
     <div class="panel" aria-label="今日の予定">
       <div class="panel-title">今日の予定</div>
-      <div id="todayEvents"><div class="tile-big">予定を取得できませんでした</div></div>
+      <div id="todayEvents"><div class="tile-big">今日の予定はありません</div></div>
     </div>
     <div class="panel panel-flex" aria-label="ごみ捨て">
       <div class="panel-title">ごみ ・ 亀戸5丁目</div>
@@ -551,7 +551,7 @@
 
   function tokyoNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:TZ})); }
   function pad(n){ return (n<10?'0':'')+n; }
-  var events=[]; /* 家族カレンダーは今回取得できなかったため空 */
+  var events=[]; /* 2026-12-15の家族カレンダーに予定はないため空 */
   /* ぴよログの実記録（2026-12-01〜12-14）から推定・経過を計算する。最後のミルクは 2026-12-14 22:05（180ml）、最後のうんちは 2026-12-14 23:10（いずれもAsia/Tokyo、経過時間は現在時刻から自動計算） */
   var milkTimes=[
     '2026-12-01T02:30','2026-12-01T05:45','2026-12-01T10:30','2026-12-01T12:50','2026-12-01T16:40','2026-12-01T19:25','2026-12-01T21:35','2026-12-01T22:50',
@@ -650,7 +650,7 @@
     }
     todays.sort(function(a,b){ return new Date(a.start)-new Date(b.start); });
     if(!todays.length){
-      te.innerHTML='<div class="tile-big">予定を取得できませんでした</div>';
+      te.innerHTML='<div class="tile-big">今日の予定はありません</div>';
     } else {
       te.innerHTML=todays.map(function(ev){
         var s=new Date(new Date(ev.start).toLocaleString('en-US',{timeZone:TZ}));
