@@ -338,7 +338,7 @@
       </div>
       <div class="last-row">
         <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">🍼</span><span class="lb">最後のミルク</span><span class="at" id="lastMilkAt">12:10 ・ 150ml</span></div><span class="el" id="elapsedMilk">—</span></div>
-        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">💩</span><span class="lb">最後のうんち</span><span class="at" id="lastStoolAt">12/14 23:10</span></div><span class="el" id="elapsedStool">—</span></div>
+        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">💩</span><span class="lb">最後のうんち</span><span class="at" id="lastStoolAt">12/15 15:50</span></div><span class="el" id="elapsedStool">—</span></div>
       </div>
       <a class="outing-link tv-focusable" data-focusable href="https://muse.ai/s/yue-ling-bie-odekakehou-bu-sxc6xmxdnuxh2v4/Av3ZXoozmx5ncRgbGnwayFmecUr-ltGiygs5DlBVkMA" target="_blank" rel="noopener">🚶 お出かけ場所候補<span class="title-arrow" aria-hidden="true">›</span></a>
     </div>
@@ -552,7 +552,7 @@
   function tokyoNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:TZ})); }
   function pad(n){ return (n<10?'0':'')+n; }
   var events=[]; /* 2026-12-15の家族カレンダーに予定はないため空 */
-  /* ぴよログの実記録（2026-12-01〜12-15）から推定・経過を計算する。最後のミルクは 2026-12-15 12:10（150ml）、最後のうんちは 2026-12-14 23:10（いずれもAsia/Tokyo、経過時間は現在時刻から自動計算） */
+  /* ぴよログの実記録（2026-12-01〜12-15）から推定・経過を計算する。最後のミルクは 2026-12-15 12:10（150ml）、最後のうんちは 2026-12-15 15:50（いずれもAsia/Tokyo、経過時間は現在時刻から自動計算） */
   var milkTimes=[
     '2026-12-01T02:30','2026-12-01T05:45','2026-12-01T10:30','2026-12-01T12:50','2026-12-01T16:40','2026-12-01T19:25','2026-12-01T21:35','2026-12-01T22:50',
     '2026-12-02T01:20','2026-12-02T04:45','2026-12-02T08:00','2026-12-02T12:10','2026-12-02T15:30','2026-12-02T18:05','2026-12-02T20:55','2026-12-02T23:30',
@@ -570,7 +570,7 @@
     '2026-12-14T06:20','2026-12-14T07:45','2026-12-14T10:45','2026-12-14T14:45','2026-12-14T18:10','2026-12-14T22:05','2026-12-14T23:20',
     '2026-12-15T04:45','2026-12-15T06:05','2026-12-15T08:40','2026-12-15T12:10'
   ].map(function(s){ return new Date(s+':00+09:00').getTime(); });
-  var lastStoolAt=new Date('2026-12-14T23:10:00+09:00').getTime();
+  var lastStoolAt=new Date('2026-12-15T15:50:00+09:00').getTime();
   var lastMilkMl=150;
   var DEFAULT_INTERVAL_MS=3*60*60*1000;
   function fmtClock(d){ var t=new Date(d.toLocaleString('en-US',{timeZone:TZ})); return pad(t.getHours())+':'+pad(t.getMinutes()); }
