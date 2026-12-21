@@ -334,10 +334,10 @@
           <span class="milk-label">🍼 次回のミルク</span>
           <span class="milk-in" id="nextMilkIn">記録待ち</span>
         </div>
-        <div class="milk-time" id="nextMilkTime">18:56 〜 19:26<small>ごろ</small></div>
+        <div class="milk-time" id="nextMilkTime">23:41 〜 翌0:11<small>ごろ</small></div>
       </div>
       <div class="last-row">
-        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">🍼</span><span class="lb">最後のミルク</span><span class="at" id="lastMilkAt">16:30 ・ 150ml</span></div><span class="el" id="elapsedMilk">—</span></div>
+        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">🍼</span><span class="lb">最後のミルク</span><span class="at" id="lastMilkAt">21:10 ・ 150ml</span></div><span class="el" id="elapsedMilk">—</span></div>
         <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">💩</span><span class="lb">最後のうんち</span><span class="at" id="lastStoolAt">12/20 18:50</span></div><span class="el" id="elapsedStool">—</span></div>
       </div>
       <a class="outing-link tv-focusable" data-focusable href="https://muse.ai/s/yue-ling-bie-odekakehou-bu-sxc6xmxdnuxh2v4/Av3ZXoozmx5ncRgbGnwayFmecUr-ltGiygs5DlBVkMA" target="_blank" rel="noopener">🚶 お出かけ場所候補<span class="title-arrow" aria-hidden="true">›</span></a>
@@ -552,7 +552,7 @@
   function tokyoNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:TZ})); }
   function pad(n){ return (n<10?'0':'')+n; }
   var events=[{day:'2026-12-21',start:'2026-12-21T09:45:00+09:00',end:'2026-12-21T12:00:00+09:00',title:'インプラント手術',label:'09:45〜12:00'}]; /* 2026-12-21の家族カレンダー */
-  /* ぴよログの実記録（2026-12-01〜12-21）から推定・経過を計算する。最後のミルクは 2026-12-21 16:30（150ml）、最後のうんちは 2026-12-20 18:50（いずれもAsia/Tokyo、経過時間は現在時刻から自動計算） */
+  /* ぴよログの実記録（2026-12-01〜12-21）から推定・経過を計算する。最後のミルクは 2026-12-21 21:10（150ml）、最後のうんちは 2026-12-20 18:50（いずれもAsia/Tokyo、経過時間は現在時刻から自動計算） */
   var milkTimes=[
     '2026-12-01T02:30','2026-12-01T05:45','2026-12-01T10:30','2026-12-01T12:50','2026-12-01T16:40','2026-12-01T19:25','2026-12-01T21:35','2026-12-01T22:50',
     '2026-12-02T01:20','2026-12-02T04:45','2026-12-02T08:00','2026-12-02T12:10','2026-12-02T15:30','2026-12-02T18:05','2026-12-02T20:55','2026-12-02T23:30',
@@ -574,7 +574,7 @@
     '2026-12-18T06:30','2026-12-18T09:50','2026-12-18T12:50','2026-12-18T16:10','2026-12-18T19:40','2026-12-18T22:20',
     '2026-12-19T01:25','2026-12-19T06:30','2026-12-19T08:40','2026-12-19T12:20','2026-12-19T16:00','2026-12-19T19:00','2026-12-19T22:50',
     '2026-12-20T00:55','2026-12-20T02:50','2026-12-20T06:10','2026-12-20T08:30','2026-12-20T11:30','2026-12-20T18:50','2026-12-20T21:00',
-    '2026-12-21T00:00','2026-12-21T02:30','2026-12-21T04:40','2026-12-21T09:20','2026-12-21T10:55','2026-12-21T13:30','2026-12-21T16:30'
+    '2026-12-21T00:00','2026-12-21T02:30','2026-12-21T04:40','2026-12-21T09:20','2026-12-21T10:55','2026-12-21T13:30','2026-12-21T16:30','2026-12-21T21:10'
   ].map(function(s){ return new Date(s+':00+09:00').getTime(); });
   var lastStoolAt=new Date('2026-12-20T18:50:00+09:00').getTime();
   var lastMilkMl=150;
@@ -603,8 +603,8 @@
     return m+'分';
   }
   function estimateIntervalMs(){
-    /* 直近3日のミルク間隔の平均は176分（ぴよログ集計、6時間超の間隔は記録漏れとして除外）。次回目安は最後のミルク2026-12-21 16:30＋176分＝19:26、その30分前18:56〜19:26を表示する */
-    return 176*60000;
+    /* 直近3日のミルク間隔の平均は181分（ぴよログ集計、6時間超の間隔は記録漏れとして除外）。次回目安は最後のミルク2026-12-21 21:10＋181分＝翌0:11、その30分前23:41〜翌0:11を表示する */
+    return 181*60000;
   }
   function updatePiyo(now){
     var eMilk=document.getElementById('elapsedMilk');
@@ -621,7 +621,11 @@
       /* 記録時刻は「飲み終わり」なので、次回は推定時刻の30分前〜推定時刻の幅で表示し、残り時間は幅の開始基準 */
       var nextEnd=new Date(lastMilk+interval);
       var nextStart=new Date(lastMilk+interval-30*60000);
-      nTime.innerHTML=fmtClock(nextStart)+' 〜 '+fmtClock(nextEnd)+'<small>ごろ</small>';
+      var endT=new Date(nextEnd.toLocaleString('en-US',{timeZone:TZ}));
+      var nowT=new Date(now.toLocaleString('en-US',{timeZone:TZ}));
+      var endIsNextDay=(endT.getFullYear()*10000+(endT.getMonth()+1)*100+endT.getDate())>(nowT.getFullYear()*10000+(nowT.getMonth()+1)*100+nowT.getDate());
+      var endClock=endIsNextDay?('翌'+endT.getHours()+':'+pad(endT.getMinutes())):fmtClock(nextEnd);
+      nTime.innerHTML=fmtClock(nextStart)+' 〜 '+endClock+'<small>ごろ</small>';
       var remain=nextStart-now;
       if(remain>0){ nIn.textContent='あと '+fmtDuration(remain); nIn.classList.remove('overdue'); }
       else { nIn.textContent=fmtDuration(-remain)+' 過ぎています'; nIn.classList.add('overdue'); }
