@@ -334,11 +334,11 @@
           <span class="milk-label">🍼 次回のミルク</span>
           <span class="milk-in" id="nextMilkIn">記録待ち</span>
         </div>
-        <div class="milk-time" id="nextMilkTime">17:02 〜 17:32<small>ごろ</small></div>
+        <div class="milk-time" id="nextMilkTime">20:29 〜 20:59<small>ごろ</small></div>
       </div>
       <div class="last-row">
-        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">🍼</span><span class="lb">最後のミルク</span><span class="at" id="lastMilkAt">12/25 15:00 ・ 150ml</span></div><span class="el" id="elapsedMilk">—</span></div>
-        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">💩</span><span class="lb">最後のうんち</span><span class="at" id="lastStoolAt">12/22 21:20</span></div><span class="el" id="elapsedStool">—</span></div>
+        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">🍼</span><span class="lb">最後のミルク</span><span class="at" id="lastMilkAt">12/25 18:30 ・ 100ml</span></div><span class="el" id="elapsedMilk">—</span></div>
+        <div class="last-box"><div class="lb-top"><span class="ic" aria-hidden="true">💩</span><span class="lb">最後のうんち</span><span class="at" id="lastStoolAt">12/25 18:30</span></div><span class="el" id="elapsedStool">—</span></div>
       </div>
       <a class="outing-link tv-focusable" data-focusable href="https://muse.ai/s/yue-ling-bie-odekakehou-bu-sxc6xmxdnuxh2v4/Av3ZXoozmx5ncRgbGnwayFmecUr-ltGiygs5DlBVkMA" target="_blank" rel="noopener">🚶 お出かけ場所候補<span class="title-arrow" aria-hidden="true">›</span></a>
     </div>
@@ -552,7 +552,7 @@
   function tokyoNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:TZ})); }
   function pad(n){ return (n<10?'0':'')+n; }
   var events=[{day:'2026-12-25',start:'2026-12-25T00:00:00+09:00',end:'2026-12-26T00:00:00+09:00',title:'家賃振込',label:'終日',allDay:true},{day:'2026-12-25',start:'2026-12-25T13:00:00+09:00',end:'2026-12-25T22:15:00+09:00',title:'文哉：予定あり',label:'13:00〜22:15'}]; /* 2026-12-25の家族カレンダー */
-  /* ぴよログの実記録（2026-12-01〜12-25）から推定・経過を計算する。最後のミルクは 2026-12-25 15:00（150ml）、最後のうんちは 2026-12-22 21:20（いずれもAsia/Tokyo、経過時間は現在時刻から自動計算） */
+  /* ぴよログの実記録（2026-12-01〜12-25）から推定・経過を計算する。最後のミルクは 2026-12-25 18:30（100ml）、最後のうんちは 2026-12-25 18:30（いずれもAsia/Tokyo、経過時間は現在時刻から自動計算） */
   var milkTimes=[
     '2026-12-01T02:30','2026-12-01T05:45','2026-12-01T10:30','2026-12-01T12:50','2026-12-01T16:40','2026-12-01T19:25','2026-12-01T21:35','2026-12-01T22:50',
     '2026-12-02T01:20','2026-12-02T04:45','2026-12-02T08:00','2026-12-02T12:10','2026-12-02T15:30','2026-12-02T18:05','2026-12-02T20:55','2026-12-02T23:30',
@@ -578,10 +578,10 @@
     '2026-12-22T00:00','2026-12-22T01:25','2026-12-22T01:40','2026-12-22T02:10','2026-12-22T05:05','2026-12-22T07:30','2026-12-22T09:30','2026-12-22T14:20','2026-12-22T17:45','2026-12-22T21:40',
     '2026-12-23T00:35','2026-12-23T04:30','2026-12-23T10:30','2026-12-23T12:30','2026-12-23T13:25','2026-12-23T15:50','2026-12-23T16:20','2026-12-23T19:30','2026-12-23T20:10',
     '2026-12-24T01:10','2026-12-24T04:30','2026-12-24T07:20','2026-12-24T09:35','2026-12-24T10:40','2026-12-24T12:00','2026-12-24T15:35','2026-12-24T19:30','2026-12-24T22:00',
-    '2026-12-25T00:10','2026-12-25T01:55','2026-12-25T08:30','2026-12-25T11:40','2026-12-25T15:00'
+    '2026-12-25T00:10','2026-12-25T01:55','2026-12-25T08:30','2026-12-25T11:40','2026-12-25T15:00','2026-12-25T18:30'
   ].map(function(s){ return new Date(s+':00+09:00').getTime(); });
-  var lastStoolAt=new Date('2026-12-22T21:20:00+09:00').getTime();
-  var lastMilkMl=150;
+  var lastStoolAt=new Date('2026-12-25T18:30:00+09:00').getTime();
+  var lastMilkMl=100;
   var DEFAULT_INTERVAL_MS=3*60*60*1000;
   function fmtClock(d){ var t=new Date(d.toLocaleString('en-US',{timeZone:TZ})); return pad(t.getHours())+':'+pad(t.getMinutes()); }
   function fmtClockDay(ts,now){
@@ -606,8 +606,8 @@
     return m+'分';
   }
   function estimateIntervalMs(){
-    /* 次回目安は推定2026-12-25 17:32（最後のミルク2026-12-25 15:00＋直近3日のミルク間隔平均152分・6時間超除外）、記録時刻は飲み終わり時刻なのでその30分前2026-12-25 17:02〜17:32を表示する */
-    return 152*60000;
+    /* 次回目安は推定2026-12-25 20:59（最後のミルク2026-12-25 18:30＋直近3日のミルク間隔平均149分・6時間超除外）、記録時刻は飲み終わり時刻なのでその30分前2026-12-25 20:29〜20:59を表示する */
+    return 149*60000;
   }
   function updatePiyo(now){
     var eMilk=document.getElementById('elapsedMilk');
